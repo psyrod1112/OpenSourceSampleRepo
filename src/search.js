@@ -1,13 +1,17 @@
 // 책 데이터를 fetch하여 검색하는 함수
 async function searchBooks() {
   const query = document.getElementById('searchInput').value.toLowerCase();
+  const genre = document.getElementById('genreFilter').value;
   const response = await fetch('../data/books.json');
   const books = await response.json();
 
-  const filtered = books.filter(book =>
-    book.title.toLowerCase().includes(query) ||
-    book.author.toLowerCase().includes(query)
-  );
+  const filtered = books.filter(book => {
+    const matchQuery =
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query);
+    const matchGenre = genre === 'all' || book.genre === genre;
+    return matchQuery && matchGenre;
+  });
 
   displayResults(filtered);
 }
