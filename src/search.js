@@ -1,9 +1,14 @@
-// 책 데이터를 fetch하여 검색하는 함수
-async function searchBooks() {
+const books = [
+  { "id": 1, "title": "Clean Code", "author": "Robert C. Martin", "genre": "프로그래밍" },
+  { "id": 2, "title": "The Pragmatic Programmer", "author": "David Thomas", "genre": "프로그래밍" },
+  { "id": 3, "title": "해리포터와 마법사의 돌", "author": "J.K. 롤링", "genre": "소설" },
+  { "id": 4, "title": "어린 왕자", "author": "생텍쥐페리", "genre": "소설" },
+  { "id": 5, "title": "코스모스", "author": "칼 세이건", "genre": "과학" }
+];
+
+function searchBooks() {
   const query = document.getElementById('searchInput').value.toLowerCase();
   const genre = document.getElementById('genreFilter').value;
-  const response = await fetch('../data/books.json');
-  const books = await response.json();
 
   const filtered = books.filter(book => {
     const matchQuery =

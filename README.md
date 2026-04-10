@@ -22,4 +22,4 @@ OpenSourceClass/
 ## 실행 방법
 
 1. `data/books.json`에 책 데이터를 추가함.
-2. `src/index.html`을 브라우저에서 열기
+2. `src/index.html`을 브라우저에서 열기,
